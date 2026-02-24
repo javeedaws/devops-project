@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-deployment
+  labels:
+    app: devops-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-app
+  template:
+    metadata:
+      labels:
+        app: devops-app
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret   # Secret for ECR authentication
+      containers:
+        - name: devops-container
+          # image: 934692409788.dkr.ecr.ap-south-1.amazonaws.com/devops-project:v1
+          image: 934692409788.dkr.ecr.ap-south-1.amazonaws.com/devops-project:v4
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
